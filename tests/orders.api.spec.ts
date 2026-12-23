@@ -46,7 +46,8 @@ test.describe('Shop API contract', () => {
   test('POST order rejects malformed JSON', async ({ request }) => {
     const response = await request.post('/api/orders', {
       headers: { 'Content-Type': 'application/json' },
-      data: '{ malformed',
+      // Playwright serializes strings as JSON when content-type is JSON; use raw bytes.
+      data: Buffer.from('{ malformed', 'utf8'),
     });
     expect(response.status()).toBe(400);
     expect(await response.json()).toEqual({ error: 'Invalid JSON body' });
