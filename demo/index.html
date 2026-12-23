@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Shop | Testing practice</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>QA Shop</h1>
+    <p>Local test practice — no real orders or payments.</p>
+  </header>
+  <main>
+    <section aria-label="Catalog">
+      <h2>Product catalog</h2>
+      <label for="search">Search products</label>
+      <input id="search" type="search" placeholder="Search by product name" autocomplete="off">
+      <ul role="list" id="products" aria-label="Products"></ul>
+      <p id="catalog-status" role="status">Loading products…</p>
+    </section>
+    <section aria-label="Shopping cart">
+      <h2>Shopping cart</h2>
+      <ul role="list" id="cart" aria-label="Cart items"></ul>
+      <p id="empty-cart">Your cart is empty.</p>
+      <p>Total: <strong id="total" data-testid="cart-total">$0.00</strong></p>
+      <form id="checkout" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" type="email" name="email" placeholder="tester@example.test" autocomplete="off">
+        <button type="submit">Place demo order</button>
+      </form>
+      <p id="checkout-error" role="alert" hidden></p>
+      <p id="checkout-status" role="status" aria-label="Checkout result" hidden></p>
+    </section>
+  </main>
+</body>
+</html>
