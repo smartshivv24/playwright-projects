@@ -2,7 +2,7 @@
   "name": "playwright-projects",
   "version": "1.0.0",
   "private": true,
-  "description": "Practice QA automation portfolio — Playwright + TypeScript",
+  "description": "Practice QA automation portfolio — Playwright + JavaScript",
   "type": "module",
   "engines": {
     "node": ">=20"
@@ -15,11 +15,9 @@
     "test:headed": "playwright test --project=chromium --headed",
     "test:debug": "playwright test --ui",
     "test:report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+    "check:syntax": "node --check playwright.config.js && node --check pages/shop.page.js && node --check tests/shop.ui.spec.js && node --check tests/orders.api.spec.js && node --check demo/app.js && node --check demo/server.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.56.1",
-    "@types/node": "22.15.3",
-    "typescript": "5.9.3"
+    "@playwright/test": "1.56.1"
   }
 }

@@ -1,19 +1,7 @@
-import type { Locator, Page } from '@playwright/test';
-
 // Page Object Model: selectors and user actions are centralized here.
 export class ShopPage {
-  readonly products: Locator;
-  readonly cart: Locator;
-  readonly searchBox: Locator;
-  readonly cartTotal: Locator;
-  readonly emptyCart: Locator;
-  readonly email: Locator;
-  readonly checkoutButton: Locator;
-  readonly checkoutError: Locator;
-  readonly checkoutResult: Locator;
-  readonly catalogStatus: Locator;
-
-  constructor(readonly page: Page) {
+  constructor(page) {
+    this.page = page;
     this.products = page.getByRole('list', { name: 'Products', exact: true });
     this.cart = page.getByRole('list', { name: 'Cart items' });
     this.searchBox = page.getByRole('searchbox', { name: 'Search products' });
@@ -27,29 +15,29 @@ export class ShopPage {
   }
 
   async open() { await this.page.goto('/'); }
-  async search(query: string) { await this.searchBox.fill(query); }
+  async search(query) { await this.searchBox.fill(query); }
 
-  product(name: string) {
+  product(name) {
     return this.products.getByRole('listitem').filter({
       has: this.page.getByRole('heading', { name, exact: true }),
     });
   }
 
-  cartItem(name: string) {
+  cartItem(name) {
     return this.cart.getByRole('listitem').filter({
       has: this.page.getByRole('heading', { name, exact: true }),
     });
   }
 
-  async add(name: string) {
+  async add(name) {
     await this.product(name).getByRole('button', { name: 'Add to cart' }).click();
   }
 
-  async remove(name: string) {
+  async remove(name) {
     await this.cartItem(name).getByRole('button', { name: 'Remove' }).click();
   }
 
-  async placeOrder(address: string) {
+  async placeOrder(address) {
     await this.email.fill(address);
     await this.checkoutButton.click();
   }

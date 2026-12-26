@@ -23,8 +23,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install Chromium and Linux dependencies
         run: npx playwright install --with-deps chromium
-      - name: Typecheck
-        run: npm run typecheck
+      - name: Check JavaScript syntax
+        run: npm run check:syntax
       - name: Run UI and API tests
         run: npm test
       - name: Upload reports and failure artifacts

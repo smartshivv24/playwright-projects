@@ -26,10 +26,10 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      testMatch: '**/*.ui.spec.ts',
+      testMatch: '**/*.ui.spec.js',
       use: { ...devices['Desktop Chrome'] },
     },
-    { name: 'api', testMatch: '**/*.api.spec.ts' },
+    { name: 'api', testMatch: '**/*.api.spec.js' },
   ],
   webServer: {
     command: 'npm start',

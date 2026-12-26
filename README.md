@@ -1,4 +1,4 @@
-# Playwright + TypeScript QA Automation Portfolio
+# Playwright + JavaScript QA Automation Portfolio
 
 [![Playwright tests](https://github.com/smartshivv24/playwright-projects/actions/workflows/playwright.yml/badge.svg)](https://github.com/smartshivv24/playwright-projects/actions/workflows/playwright.yml)
 
@@ -15,7 +15,7 @@ A hands-on practice project demonstrating reusable Playwright automation pattern
 
 ## Quick start
 
-Prerequisites: Git, Node.js 20+ (Node 22 in CI), and npm. No accounts, API keys, database, or live payments are needed.
+Prerequisites: Git, Node.js 20+ (Node 22 in CI), and npm. No accounts, API keys, database, or live payments are needed. The tests and configuration use plain JavaScript with ES modules (`import`/`export`); no TypeScript setup is required.
 
 ```bash
 git clone https://github.com/smartshivv24/playwright-projects.git
@@ -35,7 +35,7 @@ Useful commands:
 | `npm run test:api` | API tests only (no browser needed) |
 | `npm run test:headed` | Run UI tests in a visible browser |
 | `npm run test:debug` | Interactive Playwright UI mode |
-| `npm run typecheck` | Static TypeScript checks |
+| `npm run check:syntax` | Check JavaScript syntax |
 | `npm run test:report` | Open the last HTML report |
 | `npm start` | Preview the demo app manually |
 
@@ -51,12 +51,11 @@ playwright-projects/
 │   ├── index.html                   # Practice storefront
 │   ├── app.js                       # Store UI behavior
 │   └── styles.css
-├── pages/shop.page.ts               # Page object
+├── pages/shop.page.js               # Page object
 ├── tests/
-│   ├── shop.ui.spec.ts               # 7 UI scenarios
-│   └── orders.api.spec.ts            # 5 API scenarios
-├── playwright.config.ts            # Projects, web server and reports
-├── tsconfig.json
+│   ├── shop.ui.spec.js               # 7 UI scenarios
+│   └── orders.api.spec.js            # 5 API scenarios
+├── playwright.config.js            # Projects, web server and reports
 └── package.json
 ```
 
@@ -77,7 +76,7 @@ The suite is intentionally scoped to Chromium and a local demo; adding Firefox/W
 
 ## Reporting and CI
 
-The GitHub Actions workflow runs on pushes and pull requests to main and supports manual dispatch. It installs dependencies and Chromium, typechecks, runs the tests, and uploads `playwright-results` containing the HTML report and JUnit XML plus retained failure artifacts. Check the [Actions tab](https://github.com/smartshivv24/playwright-projects/actions) for actual run status.
+The GitHub Actions workflow runs on pushes and pull requests to main and supports manual dispatch. It installs dependencies and Chromium, checks JavaScript syntax, runs the tests, and uploads `playwright-results` containing the HTML report and JUnit XML plus retained failure artifacts. Check the [Actions tab](https://github.com/smartshivv24/playwright-projects/actions) for actual run status.
 
 Locally, use `npm run test:report` to inspect results. For a failed test with a saved trace, use Trace Viewer from the HTML report or run `npx playwright show-trace path/to/trace.zip`.
 
