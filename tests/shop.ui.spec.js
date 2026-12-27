@@ -14,7 +14,7 @@ test.describe('Shopping experience', () => {
     await expect(shop.catalogStatus).toHaveText('No products found');
   });
 
-  test('adds products, increments quantities and recalculates totals', async ({ page }) => {
+  test('adds products, increments quantities and recalculate totals', async ({ page }) => {
     const shop = new ShopPage(page);
     await shop.open();
     await shop.add('Water bottle');
